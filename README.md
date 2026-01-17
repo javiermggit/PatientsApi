@@ -1,104 +1,205 @@
-﻿PRUEBA TÉCNICA – SISTEMA DE GESTIÓN DE PACIENTES
-==============================================
+﻿PATIENTS MANAGEMENT APP
 
-Este proyecto corresponde a la prueba técnica solicitada para el cargo de
-Programador Backend / Frontend.
+Aplicación web full stack para la gestión de pacientes, desarrollada como prueba técnica.
+Permite crear, consultar, editar, eliminar y visualizar el detalle de pacientes, cumpliendo
+buenas prácticas de desarrollo backend y frontend.
 
-La solución está dividida en dos partes:
-- Backend: API REST en .NET + SQL Server
-- Frontend: Aplicación Angular
-
-------------------------------------------------
+====================================================
 TECNOLOGÍAS UTILIZADAS
-------------------------------------------------
+====================================================
 
-Backend:
-- .NET 8
+BACKEND
+- .NET 10
 - ASP.NET Core Web API
 - Entity Framework Core
 - SQL Server
-- Arquitectura por capas (Controller, Service, Repository)
+- Arquitectura por capas
+- Inyección de dependencias
+- DTOs
+- Pruebas unitarias
 
-Frontend:
-- Angular (standalone components)
+FRONTEND
+- Angular 17 (Standalone Components)
 - TypeScript
-- HTML / CSS
+- HTML5 / CSS3
 - HttpClient
 - Template-driven forms
+- Jasmine + TestBed para pruebas unitarias
 
-------------------------------------------------
-BACKEND
-------------------------------------------------
+====================================================
+ARQUITECTURA GENERAL
+====================================================
 
-Ruta del proyecto:
-PatientsApi/
+La solución está dividida en dos proyectos independientes:
 
-Configuración base de datos:
+/PatientsApi    -> Backend (.NET 10)
+/patients-app   -> Frontend (Angular)
+
+Ambos proyectos se comunican mediante una API REST.
+
+====================================================
+BACKEND - API REST (.NET 10)
+====================================================
+
+ESTRUCTURA PRINCIPAL
+
+PatientsApi
+|
+|-- Controllers
+|   |-- PatientsController.cs
+|
+|-- Data
+|   |-- AppDbContext.cs
+|
+|-- Models
+|   |-- Patient.cs
+|
+|-- DTOs
+|   |-- PatientCreateDto.cs
+|   |-- PatientUpdateDto.cs
+|
+|-- Repositories
+|   |-- IPatientRepository.cs
+|   |-- PatientRepository.cs
+|
+|-- Services
+|   |-- IPatientService.cs
+|   |-- PatientService.cs
+|
+|-- Program.cs
+|-- appsettings.json
+
+----------------------------------------------------
+ENDPOINTS DISPONIBLES
+----------------------------------------------------
+
+GET     /api/patients            -> Listar pacientes
+GET     /api/patients/{id}       -> Obtener paciente por ID
+POST    /api/patients            -> Crear paciente
+PUT     /api/patients/{id}       -> Actualizar paciente
+DELETE  /api/patients/{id}       -> Eliminar paciente
+
+----------------------------------------------------
+BASE DE DATOS
+----------------------------------------------------
+
 - SQL Server
-- ConnectionString en appsettings.json
+- Mapeo mediante Entity Framework Core
+- Creación automática de tablas
 
-Ejemplo:
+Ejemplo de cadena de conexión:
+
 "ConnectionStrings": {
   "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=PatientsDB;Trusted_Connection=True;TrustServerCertificate=True"
 }
 
-Ejecutar backend:
-1. Abrir la solución en Visual Studio
-2. Restaurar paquetes
-3. Ejecutar el proyecto (F5)
-4. El backend quedará disponible en:
-   http://localhost:5280
+----------------------------------------------------
+EJECUCIÓN DEL BACKEND
+----------------------------------------------------
 
-Endpoints principales:
-- GET    /api/patients
-- POST   /api/patients
-- PUT    /api/patients/{id}
-- DELETE /api/patients/{id}
+dotnet restore
+dotnet run
 
-------------------------------------------------
-FRONTEND
-------------------------------------------------
+La API queda disponible en:
+http://localhost:5280
 
-Ruta del proyecto:
-patients-app/
+----------------------------------------------------
+PRUEBAS UNITARIAS BACKEND
+----------------------------------------------------
 
-Instalación:
-1. npm install
-2. ng serve
+dotnet test
 
-URL:
-http://localhost:4200
+====================================================
+FRONTEND - ANGULAR
+====================================================
 
-Funcionalidades:
+ESTRUCTURA PRINCIPAL
+
+src/app
+|
+|-- modules
+|   |-- patients
+|       |-- pages
+|       |   |-- patient-list
+|       |       |-- patient-list.component.ts
+|       |       |-- patient-list.component.html
+|       |       |-- patient-list.component.css
+|       |       |-- patient-list.component.spec.ts
+|       |
+|       |-- services
+|       |   |-- patient.service.ts
+|       |
+|       |-- models
+|           |-- patient.model.ts
+|
+|-- app.ts
+|-- app.routes.ts
+|-- test.ts
+
+----------------------------------------------------
+FUNCIONALIDADES IMPLEMENTADAS
+----------------------------------------------------
+
 - Listado de pacientes
-- Búsqueda por texto
+- Búsqueda y filtrado
 - Crear paciente
 - Editar paciente
 - Eliminar paciente
-- Validaciones por campo
-- Mensajes visuales de error
+- Validaciones por campo en color rojo
+- Vista de detalle en modo lectura (click sobre fila)
+- Mensajes de confirmación
+- Actualización dinámica sin recargar la página
 
-------------------------------------------------
-VALIDACIONES IMPLEMENTADAS
-------------------------------------------------
+----------------------------------------------------
+VALIDACIONES
+----------------------------------------------------
 
 - Campos obligatorios
 - Email con formato válido
-- Fecha de nacimiento obligatoria
-- Documento no vacío
-- Validación visual por campo
-- Deshabilita botón Guardar si el formulario es inválido
+- Fecha de nacimiento tipo date
+- Documento no duplicado
+- Botón Guardar deshabilitado si el formulario es inválido
 
-------------------------------------------------
-PRUEBAS UNITARIAS
-------------------------------------------------
+----------------------------------------------------
+EJECUCIÓN DEL FRONTEND
+----------------------------------------------------
 
-Se incluyen pruebas unitarias en backend y frontend,
-validando los principales servicios del sistema.
+npm install
+ng serve
 
-------------------------------------------------
+Aplicación disponible en:
+http://localhost:4200
+
+----------------------------------------------------
+PRUEBAS UNITARIAS FRONTEND
+----------------------------------------------------
+
+ng test
+
+----------------------------------------------------
+BUENAS PRÁCTICAS APLICADAS
+----------------------------------------------------
+
+- Separación de responsabilidades
+- Arquitectura limpia
+- Componentes standalone
+- Manejo de errores
+- Código legible y mantenible
+- Experiencia de usuario clara
+- Pruebas unitarias
+
+====================================================
+ESTADO DEL PROYECTO
+====================================================
+
+- Funcional
+- Probado
+- Escalable
+- Listo para entrega como prueba técnica
+
+====================================================
 AUTOR
-------------------------------------------------
+====================================================
 
 Nombre: Javier Enrique Martinez Gutierrez
-Fecha: 2026
+Rol: Desarrollador Full Stack
